@@ -3,28 +3,25 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <meta name="description" content="Personal portfolio - Haiha" />
+  <meta name="description" content="Haiha — QA/QC Engineer & Full-Stack Developer. Portfolio showcasing testing frameworks, web applications, and a passion for learning." />
   <meta name="color-scheme" content="light dark" />
-  <meta name="theme-color" content="#4facfe" />
+  <meta name="theme-color" content="#6366f1" />
 
-  <meta property="og:title" content="Haiha — Portfolio" />
-  <meta property="og:description" content="Personal portfolio - Haiha" />
+  <meta property="og:title" content="Haiha — QA Engineer & Developer Portfolio" />
+  <meta property="og:description" content="Explore my journey from curious student to QA/QC Engineer & Full-Stack Developer." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="assets/img/avatar.jpg" />
-
   <meta name="twitter:card" content="summary_large_image" />
+
   <title>Haiha — Portfolio</title>
 
-  <!-- Google Font -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-  <!-- Font Awesome (icons) - integrity fixed -->
-  <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-        integrity="sha512-iecdLmaskl7CVkqkXNQ/ZgAl4zE+6O4OprvTvXpoT7zFfCDHhH8rZt+nuJ+AzltO5Wb5g2MRqX1gVtD8RnbtHg=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
   <link rel="icon" href="assets/img/favicon.ico" />
   <link rel="stylesheet" href="css/style.css" />
@@ -33,324 +30,590 @@
   <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 </head>
 <body>
-  <!-- Theme toggle (bật/dừng) -->
-  
-
   <a class="skip-link" href="#main">Skip to content</a>
 
+  <!-- Scroll Progress -->
   <div class="scroll-progress" aria-hidden="true">
     <div class="scroll-progress__bar" id="scrollProgressBar"></div>
   </div>
 
+  <!-- Cursor glow effect -->
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
 
-  <header class="site-header">
+  <!-- ═══════════════ HEADER ═══════════════ -->
+  <header class="site-header" id="siteHeader">
     <div class="container header__inner">
       <div class="brand">
-        <a href="#home">Haiha</a>
+        <a href="#home" aria-label="Home">
+          <span class="brand__icon">🚀</span>
+          <span class="brand__text">Haiha</span>
+        </a>
       </div>
 
-      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
-        <i class="fa fa-bars"></i>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="hamburger"></span>
       </button>
 
       <nav class="nav" id="nav">
         <ul class="nav__list">
           <li><a class="nav__link" href="#home">Home</a></li>
           <li><a class="nav__link" href="#about">About</a></li>
+          <li><a class="nav__link" href="#experience">Experience</a></li>
+          <li><a class="nav__link" href="#skills">Skills</a></li>
           <li><a class="nav__link" href="#projects">Projects</a></li>
-          <li><a class="nav__link" href="#hand">Hand Tracking</a></li>
-          
+          <li><a class="nav__link" href="#certifications">Awards</a></li>
+          <li><a class="nav__link" href="#contact">Contact</a></li>
         </ul>
-        
       </nav>
-      <button id="theme-toggle" aria-label="Chuyển chế độ tối/sáng">🌙</button>
+
+      <button id="theme-toggle" aria-label="Toggle dark/light mode">
+        <i class="fa-solid fa-moon" id="themeIcon"></i>
+      </button>
     </div>
-    
   </header>
 
+  <!-- ═══════════════ MAIN ═══════════════ -->
   <main id="main">
-    <!-- HOME / HERO (giữ nguyên cấu trúc của bạn) -->
+
+    <!-- ── HERO ── -->
     <section id="home" class="hero">
       <div class="container hero__inner">
         <div class="hero__text" data-aos="fade-up" data-aos-delay="50">
-          <h1 class="hero__title">Xin chào, mình là Haiha</h1>
-          <!-- giữ hero__subtitle như cũ, nhưng thêm span #typed để JS gõ chữ -->
-          <p class="hero__subtitle"><span id="typed">Web Developer • Tester • Future BrSE</span></p>
+          <p class="hero__greeting">Xin chào, mình là 👋</p>
+          <h1 class="hero__title">
+            <span class="gradient-text">Lê Thị Hải Hà</span>
+          </h1>
+          <p class="hero__subtitle"><span id="typed"></span></p>
+          <p class="hero__bio">
+            Sinh viên năm cuối FPT University với niềm đam mê <strong>phá vỡ mọi thứ để tìm bug</strong> 🐛
+            và <strong>xây dựng lại tốt hơn</strong> 🔨. Mình tin rằng mỗi dòng code đều xứng đáng được test kỹ,
+            và mỗi sản phẩm đều xứng đáng có chất lượng tốt nhất.
+          </p>
           <div class="hero__cta">
-            <a class="btn" href="#projects">Xem dự án của mình</a>
-            <a class="btn btn--secondary" href="assets/cv/Haiha-CV.pdf">My CV</a>
-            <a class="btn btn--ghost" href="https://github.com/muckho2728">Hire me</a>
-            <a class="btn btn--ghost" href="https://www.linkedin.com/in/halethihai83/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a class="btn btn--primary" href="#projects">
+              <i class="fa-solid fa-rocket"></i> Xem dự án
+            </a>
+            <a class="btn btn--secondary" href="assets/cv/Haiha-CV.pdf" download>
+              <i class="fa-solid fa-download"></i> Tải CV
+            </a>
+            <a class="btn btn--ghost" href="#contact">
+              <i class="fa-solid fa-paper-plane"></i> Liên hệ
+            </a>
+          </div>
+          <div class="hero__socials">
+            <a href="https://github.com/muckho2728" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="social-link">
+              <i class="fa-brands fa-github"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/halethihai83/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="social-link">
+              <i class="fa-brands fa-linkedin"></i>
+            </a>
+            <a href="mailto:haiha3639@gmail.com" aria-label="Email" class="social-link">
+              <i class="fa-solid fa-envelope"></i>
+            </a>
           </div>
         </div>
-        <div class="hero__avatar" data-aos="zoom-in" data-aos-delay="150">
-          <img src="assets/img/avatar.jpg" alt="Avatar" loading="lazy" decoding="async">
+        <div class="hero__avatar" data-aos="zoom-in" data-aos-delay="200">
+          <div class="avatar-ring">
+            <img src="assets/img/avatar.jpg" alt="Haiha — QA Engineer & Developer" loading="eager" decoding="async">
+          </div>
+          <div class="avatar-badge" data-aos="fade-left" data-aos-delay="400">
+            <span class="badge-dot"></span> Open to work
+          </div>
         </div>
       </div>
-    </section>
-
-    <!-- ABOUT -->
-    <section id="about" class="section about">
-      <div class="container">
-        <h2 class="section__title" data-aos="fade-up">About me</h2>
-        <p data-aos="fade-up" data-aos-delay="100">Mình là lập trình viên thích xây dựng web, viết test tự động, và học .NET + React.</p>
+      <!-- Floating shapes -->
+      <div class="hero__shapes" aria-hidden="true">
+        <div class="shape shape--1"></div>
+        <div class="shape shape--2"></div>
+        <div class="shape shape--3"></div>
       </div>
     </section>
 
-    <!-- SKILLS -->
-      <section id="skills" class="py-5 bg-light box-right">
-        <div class="container">
-          <h2 class="text-center mb-5" data-aos="fade-up">My Skills</h2>
-          <div class="row justify-content-center">
-            <div class="col-md-10">
-              <div class="skills-grid">
-                <div class="skill-item" data-aos="zoom-in" data-aos-delay="0">
-                  <img src="assets/img/HTML5_logo_and_wordmark.svg.png" alt="HTML5" class="skill-logo mb-3" loading="lazy" decoding="async">
-                  <h3>HTML5</h3>
-                </div>
-                <div class="skill-item" data-aos="zoom-in" data-aos-delay="50">
-                  <img src="assets/img/CSS3_logo_and_wordmark.svg.png" alt="CSS3" class="skill-logo mb-3" loading="lazy" decoding="async">
-                  <h3>CSS3</h3>
-                </div>
-                <div class="skill-item" data-aos="zoom-in" data-aos-delay="100">
-                  <img src="assets/img/JavaScript-logo.png" alt="JavaScript" class="skill-logo mb-3" loading="lazy" decoding="async">
-                  <h3>JavaScript</h3>
-                </div>
-                <div class="skill-item" data-aos="zoom-in" data-aos-delay="150">
-                  <img src="assets/img/images.png" alt="React" class="skill-logo mb-3" loading="lazy" decoding="async">
-                  <h3>React</h3>
-                </div>
-                <div class="skill-item" data-aos="zoom-in" data-aos-delay="200">
-                  <img src="assets/img/Node.js_logo.svg.png" alt="Node.js" class="skill-logo mb-3" loading="lazy" decoding="async">
-                  <h3>Node.js</h3>
-                </div>
-                <div class="skill-item" data-aos="zoom-in" data-aos-delay="250">
-                  <img src="assets/img/18133.png" alt="Git" class="skill-logo mb-3" loading="lazy" decoding="async">
-                  <h3>Git</h3>
-                </div>
-                <div class="skill-item" data-aos="zoom-in" data-aos-delay="300">
-                  <img src="assets/img/1_82q9fbZA3OHhyoQ48qOypQ.png" alt="RESTful API" class="skill-logo mb-3" loading="lazy" decoding="async">
-                  <h3>RESTful API</h3>
-                </div>
-                <div class="skill-item" data-aos="zoom-in" data-aos-delay="350">
-                  <img src="assets/img/Vitejs-logo.svg.png" alt="Vite Logo" class="skill-logo mb-3" loading="lazy" decoding="async">
-                  <h3>Vite</h3>
-                </div>
-                <div class="skill-item" data-aos="zoom-in" data-aos-delay="400">
-                  <img src="assets/img/Typescript_logo_2020.svg.png" alt="TypeScript Logo" class="skill-logo mb-3" loading="lazy" decoding="async">
-                  <h3>TypeScript</h3>
-                </div>
-                <div class="skill-item" data-aos="zoom-in" data-aos-delay="450">
-                  <img src="assets/img/java-coffee-cup-logo.png" alt="Java Logo" class="skill-logo mb-3" loading="lazy" decoding="async">
-                  <h3>Java</h3>
-                </div>
-                <div class="skill-item" data-aos="zoom-in" data-aos-delay="500">
-                  <img src="assets/img/mongodb-logo-png_seeklogo-481256.png" alt="MongoDB Logo" class="skill-logo mb-3" loading="lazy" decoding="async">
-                  <h3>MongoDB</h3>
-                </div>
-                <div class="skill-item" data-aos="zoom-in" data-aos-delay="550">
-                  <img src="assets/img/Microsoft_SQL_Server_2025_icon.svg.png" alt="SQL Server Logo" class="skill-logo mb-3" loading="lazy" decoding="async">
-                  <h3>SQL Server</h3>
-                </div>
+    <!-- ── ABOUT ── -->
+    <section id="about" class="section about">
+      <div class="container">
+        <h2 class="section__title" data-aos="fade-up">
+          <span class="section__number">01.</span> About Me
+          <span class="section__line"></span>
+        </h2>
 
-                <div class="skill-item" data-aos="zoom-in" data-aos-delay="550">
-                  <img src="assets/img/portgreSQL.webp" alt="PortgreSQL Logo" class="skill-logo mb-3" loading="lazy" decoding="async">
-                  <h3>PortgreSQL</h3>
-                </div>
-                <div class="skill-item" data-aos="zoom-in" data-aos-delay="550">
-                  <img src="assets/img/docker.webp" alt="Docker Logo" class="skill-logo mb-3" loading="lazy" decoding="async">
-                  <h3>Docker</h3>
-                </div>
-                <div class="skill-item" data-aos="zoom-in" data-aos-delay="550">
-                  <img src="assets/img/azure.png" alt="SQL Server Logo" class="skill-logo mb-3" loading="lazy" decoding="async">
-                  <h3>Azure</h3>
-                </div>
-                <div class="skill-item" data-aos="zoom-in" data-aos-delay="550">
-                  <img src="assets/img/AndroiStudio.png" alt="AndroiStudio Logo" class="skill-logo mb-3" loading="lazy" decoding="async">
-                  <h3>AndroiStudio</h3>
-                </div>
-                <div class="skill-item" data-aos="zoom-in" data-aos-delay="550">
-                  <img src="assets/img/flutter.png" alt="Fluter Logo" class="skill-logo mb-3" loading="lazy" decoding="async">
-                  <h3>Fluter</h3>
-                </div>
+        <div class="about__grid">
+          <div class="about__content" data-aos="fade-up" data-aos-delay="100">
+            <p class="about__lead">
+              Mình là người <span class="highlight-word">ham học hỏi</span>, luôn tò mò và không ngại thử thách mới.
+              Từ một sinh viên tập tành code đầu tiên, mình đã trải qua hành trình từ <em>frontend → backend → testing → AI</em>,
+              và mỗi lần chuyển hướng đều dạy mình thêm điều mới.
+            </p>
+            <p>
+              Tại <strong>FPT Software</strong>, mình đã thực tập vị trí QA và được tin tưởng làm Squad Lead cho team 8 người,
+              viết 150+ test cases, xây dựng automation framework giảm 35% thời gian regression testing.
+              Hiện tại mình đang hoàn thành <strong>capstone project BIM-CDE</strong> — một hệ thống quản lý dữ liệu xây dựng
+              theo chuẩn ISO 19650.
+            </p>
+            <p>
+              Ngoài code, mình còn là cựu Phó Chủ tịch CLB Nhạc cụ Dân tộc FPT 🎵,
+              và một người thích nấu ăn & khám phá công nghệ mới.
+            </p>
 
-                <div class="skill-item" data-aos="zoom-in" data-aos-delay="550">
-                  <img src="assets/img/testrail.png" alt="TestRail Logo" class="skill-logo mb-3" loading="lazy" decoding="async">
-                  <h3>TestRail</h3>
-                </div>
-                <div class="skill-item" data-aos="zoom-in" data-aos-delay="550">
-                  <img src="assets/img/Katalon.webp" alt="Katalon Logo" class="skill-logo mb-3" loading="lazy" decoding="async">
-                  <h3>Katalon</h3>
-                </div>
-                <div class="skill-item" data-aos="zoom-in" data-aos-delay="550">
-                  <img src="assets/img/selenium.png" alt="Selenium Logo" class="skill-logo mb-3" loading="lazy" decoding="async">
-                  <h3>Selenium</h3>
-                </div>
-                <div class="skill-item" data-aos="zoom-in" data-aos-delay="550">
-                  <img src="assets/img/java.png" alt="Java Logo" class="skill-logo mb-3" loading="lazy" decoding="async">
-                  <h3>Java</h3>
-                </div>
-                <div class="skill-item" data-aos="zoom-in" data-aos-delay="550">
-                  <img src="assets/img/git.webp" alt="Git Logo" class="skill-logo mb-3" loading="lazy" decoding="async">
-                  <h3>Git</h3>
-                </div>
-                <div class="skill-item" data-aos="zoom-in" data-aos-delay="550">
-                  <img src="assets/img/c-sharp.png" alt="C# Logo" class="skill-logo mb-3" loading="lazy" decoding="async">
-                  <h3>C-Sharp</h3>
-                </div>
-                <div class="skill-item" data-aos="zoom-in" data-aos-delay="550">
-                  <img src="assets/img/dotnet.png" alt="Dot Net" class="skill-logo mb-3" loading="lazy" decoding="async">
-                  <h3>Dot Net</h3>
-                </div>
+            <div class="about__stats">
+              <div class="stat-card" data-aos="zoom-in" data-aos-delay="150">
+                <span class="stat-card__number">150+</span>
+                <span class="stat-card__label">Test Cases</span>
+              </div>
+              <div class="stat-card" data-aos="zoom-in" data-aos-delay="200">
+                <span class="stat-card__number">8+</span>
+                <span class="stat-card__label">Projects</span>
+              </div>
+              <div class="stat-card" data-aos="zoom-in" data-aos-delay="250">
+                <span class="stat-card__number">85%</span>
+                <span class="stat-card__label">Code Coverage</span>
+              </div>
+              <div class="stat-card" data-aos="zoom-in" data-aos-delay="300">
+                <span class="stat-card__number">Top 6</span>
+                <span class="stat-card__label">SEAL Hackathon</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about__visual" data-aos="fade-left" data-aos-delay="200">
+            <div class="terminal-card">
+              <div class="terminal-card__header">
+                <span class="terminal-dot terminal-dot--red"></span>
+                <span class="terminal-dot terminal-dot--yellow"></span>
+                <span class="terminal-dot terminal-dot--green"></span>
+                <span class="terminal-card__title">haiha@portfolio ~ </span>
+              </div>
+              <div class="terminal-card__body">
+                <code>
+                  <span class="t-prompt">$</span> <span class="t-cmd">whoami</span><br>
+                  <span class="t-output">Lê Thị Hải Hà</span><br><br>
+                  <span class="t-prompt">$</span> <span class="t-cmd">cat interests.txt</span><br>
+                  <span class="t-output">🔍 Quality Assurance</span><br>
+                  <span class="t-output">💻 Full-Stack Development</span><br>
+                  <span class="t-output">🤖 AI & Automation</span><br><br>
+                  <span class="t-prompt">$</span> <span class="t-cmd">echo $MOTTO</span><br>
+                  <span class="t-output">"Break things. Fix things. Ship things."</span><br><br>
+                  <span class="t-prompt">$</span> <span class="t-cursor">▋</span>
+                </code>
               </div>
             </div>
           </div>
         </div>
-      </section>
-
-<!-- PROJECTS -->
-<section id="projects" class="projects">
-  <h2 data-aos="fade-up">My Projects</h2>
-  <div class="featured" data-aos="fade-up" data-aos-delay="40">
-    <div class="featured__head">
-      <h3 class="featured__title">Featured Projects</h3>
-      <p class="featured__subtitle">Một vài dự án nổi bật (impact + vai trò + tech).</p>
-    </div>
-    <div class="featured__grid" id="featuredProjects"></div>
-  </div>
-  <div class="projects-controls" data-aos="fade-up" data-aos-delay="80">
-    <div class="projects-filters" role="group" aria-label="Project filters">
-      <button class="filter-btn is-active" type="button" data-filter="all">All</button>
-      <button class="filter-btn" type="button" data-filter="react">React</button>
-      <button class="filter-btn" type="button" data-filter="dotnet">.NET</button>
-      <button class="filter-btn" type="button" data-filter="testing">Testing</button>
-      <button class="filter-btn" type="button" data-filter="unity">Unity</button>
-    </div>
-    <div class="projects-search">
-      <input id="projectSearch" type="search" placeholder="Search projects..." autocomplete="off" />
-      <span class="projects-count" id="projectsCount" aria-live="polite"></span>
-    </div>
-  </div>
-  <div class="project-grid">
-
-    <!-- Movie Theater -->
-    <div class="project-card" data-featured="true" data-metrics="Booking flow end-to-end;Role-based access;REST API" data-tags="react dotnet api" data-title="Movie Theater Management" data-description="Website đặt vé và quản lý suất chiếu phim. Frontend React, Backend .NET Core, RESTful API." data-role="Full-stack" data-stack="React, .NET Core, RESTful API" data-highlights="Auth & roles;Booking flow;RESTful CRUD;Responsive UI" data-github="https://github.com/muckho2728/MovieTheater" data-demo="https://demo-link.com" data-aos="fade-up" data-aos-delay="0">
-      <img src="assets/img/project-movie.png" alt="Movie Theater App" class="project-img" loading="lazy" decoding="async" />
-      <div class="project-overlay">
-        <h3>Movie Theater Management</h3>
-        <p>Website đặt vé và quản lý suất chiếu phim. Frontend React, Backend .NET Core, RESTful API.</p>
-        <div class="project-links">
-          <a href="https://github.com/muckho2728/MovieTheater" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://demo-link.com" target="_blank" rel="noopener noreferrer">Live Demo</a>
-          <button class="project-details" type="button">Details</button>
-        </div>
       </div>
-    </div>
+    </section>
 
-    <!-- Automation Testing Framework -->
-    <div class="project-card" data-featured="true" data-metrics="POM architecture;Reusable utilities;CI-ready" data-tags="testing selenium" data-title="Automation Testing Framework" data-description="Framework Selenium WebDriver + TestNG, Page Object Model. CI/CD tích hợp GitLab." data-role="QA Automation" data-stack="Selenium WebDriver, TestNG, Java" data-highlights="Page Object Model;Reusable test utilities;CI-ready structure" data-github="https://github.com/muckho2728/AutomationTesting" data-aos="fade-up" data-aos-delay="80">
-      <img src="assets/img/project-automation.png" alt="Automation Framework" class="project-img" loading="lazy" decoding="async" />
-      <div class="project-overlay">
-        <h3>Automation Testing Framework</h3>
-        <p>Framework Selenium WebDriver + TestNG, Page Object Model. CI/CD tích hợp GitLab.</p>
-        <div class="project-links">
-          <a href="https://github.com/muckho2728/AutomationTesting" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <button class="project-details" type="button">Details</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- API Integration Testing -->
-    <div class="project-card" data-tags="testing api" data-title="API Integration Testing" data-description="Test API cho hệ thống Movie Theater. Bao phủ Actor, Movie, User, Order, Payment, Ticket." data-role="QA / API Testing" data-stack="REST API, Integration Testing" data-highlights="Coverage nhiều module;Test data strategy;Regression-ready" data-github="https://github.com/muckho2728/API-Integration-Tests" data-aos="fade-up" data-aos-delay="160">
-      <img src="assets/img/project-api.png" alt="API Integration Testing" class="project-img" loading="lazy" decoding="async" />
-      <div class="project-overlay">
-        <h3>API Integration Testing</h3>
-        <p>Test API cho hệ thống Movie Theater. Bao phủ Actor, Movie, User, Order, Payment, Ticket.</p>
-        <div class="project-links">
-          <a href="https://github.com/muckho2728/API-Integration-Tests" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <button class="project-details" type="button">Details</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Unity Mini Game -->
-    <div class="project-card" data-tags="unity" data-title="Unity Mini Game" data-description="Game 2D nhỏ phát triển bằng Unity. Gameplay đơn giản nhưng có xử lý va chạm & UI cơ bản." data-role="Game Developer" data-stack="Unity, C#" data-highlights="2D mechanics;Collision handling;UI basics" data-github="https://github.com/muckho2728/Unity-Game" data-aos="fade-up" data-aos-delay="240">
-      <img src="assets/img/project-unity.png" alt="Unity Game" class="project-img" loading="lazy" decoding="async" />
-      <div class="project-overlay">
-        <h3>Unity Mini Game</h3>
-        <p>Game 2D nhỏ phát triển bằng Unity. Gameplay đơn giản nhưng có xử lý va chạm & UI cơ bản.</p>
-        <div class="project-links">
-          <a href="https://github.com/muckho2728/Unity-Game" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <button class="project-details" type="button">Details</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Certificates Showcase -->
-    <div class="project-card" data-tags="htmlcssjs" data-title="Certificates Showcase" data-description="Web mini trưng bày chứng chỉ học tập. Dùng HTML, CSS, JS + GitHub Pages deploy." data-role="Front-end" data-stack="HTML, CSS, JavaScript" data-highlights="Responsive layout;Clean UI;Deployed on GitHub Pages" data-github="https://github.com/muckho2728/Certificates" data-demo="https://muckho2728.github.io/Certificates" data-aos="fade-up" data-aos-delay="320">
-      <img src="assets/img/project-cert.png" alt="Certificates" class="project-img" loading="lazy" decoding="async" />
-      <div class="project-overlay">
-        <h3>Certificates Showcase</h3>
-        <p>Web mini trưng bày chứng chỉ học tập. Dùng HTML, CSS, JS + GitHub Pages deploy.</p>
-        <div class="project-links">
-          <a href="https://github.com/muckho2728/Certificates" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://muckho2728.github.io/Certificates" target="_blank" rel="noopener noreferrer">Live Demo</a>
-          <button class="project-details" type="button">Details</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Portfolio Website -->
-    <div class="project-card" data-tags="htmlcssjs" data-title="Personal Portfolio" data-description="Portfolio cá nhân (HTML, CSS, JS). Responsive, dark mode, deploy trên GitHub Pages." data-role="Front-end" data-stack="HTML, CSS, JavaScript" data-highlights="Dark mode;AOS animations;Project filtering" data-github="https://github.com/muckho2728/my-portfolio" data-demo="https://muckho2728.github.io/my-portfolio" data-aos="fade-up" data-aos-delay="400">
-      <img src="assets/img/project-portfolio.png" alt="Portfolio" class="project-img" loading="lazy" decoding="async" />
-      <div class="project-overlay">
-        <h3>Personal Portfolio</h3>
-        <p>Portfolio cá nhân (HTML, CSS, JS). Responsive, dark mode, deploy trên GitHub Pages.</p>
-        <div class="project-links">
-          <a href="https://github.com/muckho2728/my-portfolio" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://muckho2728.github.io/my-portfolio" target="_blank" rel="noopener noreferrer">Live Demo</a>
-          <button class="project-details" type="button">Details</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- React Admin Dashboard -->
-    <div class="project-card" data-tags="react dashboard" data-title="React Admin Dashboard" data-description="Dashboard quản trị viết bằng React + Ant Design. Quản lý user, sản phẩm, thống kê chart." data-role="Front-end" data-stack="React, Ant Design" data-highlights="Admin UI;Charts & statistics;Reusable components" data-github="https://github.com/muckho2728/React-Admin" data-aos="fade-up" data-aos-delay="480">
-      <img src="assets/img/project-dashboard.png" alt="React Admin Dashboard" class="project-img" loading="lazy" decoding="async" />
-      <div class="project-overlay">
-        <h3>React Admin Dashboard</h3>
-        <p>Dashboard quản trị viết bằng React + Ant Design. Quản lý user, sản phẩm, thống kê chart.</p>
-        <div class="project-links">
-          <a href="https://github.com/muckho2728/React-Admin" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <button class="project-details" type="button">Details</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- .NET API Backend -->
-    <div class="project-card" data-featured="true" data-metrics="JWT auth;Layered architecture;SQL Server" data-tags="dotnet api" data-title=".NET API Backend" data-description="Backend API xây dựng bằng .NET 6.0 + SQL Server. Authentication, CRUD, JWT bảo mật." data-role="Back-end" data-stack=".NET 6, SQL Server, JWT" data-highlights="JWT authentication;CRUD endpoints;Layered architecture" data-github="https://github.com/muckho2728/DotNet-API" data-aos="fade-up" data-aos-delay="560">
-      <img src="assets/img/project-dotnet.png" alt=".NET API Backend" class="project-img" loading="lazy" decoding="async" />
-      <div class="project-overlay">
-        <h3>.NET API Backend</h3>
-        <p>Backend API xây dựng bằng .NET 6.0 + SQL Server. Authentication, CRUD, JWT bảo mật.</p>
-        <div class="project-links">
-          <a href="https://github.com/muckho2728/DotNet-API" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <button class="project-details" type="button">Details</button>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-    <section id="hand" class="section hand">
+    <!-- ── EXPERIENCE ── -->
+    <section id="experience" class="section experience">
       <div class="container">
-        <h2 class="section__title" data-aos="fade-up">Hand Tracking Demo</h2>
-        <p class="hand__subtitle" data-aos="fade-up" data-aos-delay="60">Bật webcam để bắt keypoints bàn tay và suy ra gesture. (Trình duyệt sẽ hỏi quyền camera.)</p>
+        <h2 class="section__title" data-aos="fade-up">
+          <span class="section__number">02.</span> Experience & Education
+          <span class="section__line"></span>
+        </h2>
+
+        <div class="timeline" data-aos="fade-up" data-aos-delay="100">
+          <!-- FPT Software -->
+          <div class="timeline__item">
+            <div class="timeline__marker">
+              <i class="fa-solid fa-building"></i>
+            </div>
+            <div class="timeline__content">
+              <div class="timeline__badge">Internship</div>
+              <h3 class="timeline__title">FPT Software</h3>
+              <p class="timeline__role">Software Engineering Intern & QA Squad Lead</p>
+              <p class="timeline__date"><i class="fa-regular fa-calendar"></i> May 2025 — Aug 2025 · Ho Chi Minh City</p>
+              <ul class="timeline__details">
+                <li>Authored & executed <strong>150+ test cases</strong> (manual + automated) trên TestRail & Postman</li>
+                <li>Xây dựng Selenium WebDriver + C# POM framework, giảm <strong>35% thời gian regression</strong></li>
+                <li>Đạt <strong>>85% code coverage</strong> với NUnit + Jest trên payment & booking workflows</li>
+                <li>Cấu hình SonarQube, phát hiện và xử lý <strong>40+ code smells</strong> trước sprint sign-off</li>
+                <li>Squad Lead cho team <strong>8 developers</strong>, hỗ trợ điều phối <strong>32 interns</strong></li>
+              </ul>
+              <div class="timeline__tags">
+                <span class="tag">Selenium</span>
+                <span class="tag">TestRail</span>
+                <span class="tag">Jira</span>
+                <span class="tag">SonarQube</span>
+                <span class="tag">NUnit</span>
+                <span class="tag">Agile/Scrum</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Education -->
+          <div class="timeline__item">
+            <div class="timeline__marker">
+              <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <div class="timeline__content">
+              <div class="timeline__badge timeline__badge--edu">Education</div>
+              <h3 class="timeline__title">FPT University</h3>
+              <p class="timeline__role">Bachelor of Science in Software Engineering</p>
+              <p class="timeline__date"><i class="fa-regular fa-calendar"></i> Aug 2022 — Expected Sep 2026 · Ho Chi Minh City</p>
+              <ul class="timeline__details">
+                <li><strong>GPA: 3.2 / 4.0</strong> (7.8 / 10)</li>
+                <li>Hoàn thành 2 năm nền tảng AI & SE tại FPT Quy Nhon trước khi chuyển lên HCM</li>
+                <li>Coursework: Software Testing & QA, OOP (C#/Java), Web Dev, Database Systems, Project Management</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SKILLS ── -->
+    <section id="skills" class="section skills-section">
+      <div class="container">
+        <h2 class="section__title" data-aos="fade-up">
+          <span class="section__number">03.</span> Tech Stack
+          <span class="section__line"></span>
+        </h2>
+
+        <div class="skills-categories">
+          <!-- Testing -->
+          <div class="skill-category" data-aos="fade-up" data-aos-delay="50">
+            <div class="skill-category__header">
+              <i class="fa-solid fa-vials"></i>
+              <h3>Testing & QA</h3>
+            </div>
+            <div class="skill-category__items">
+              <div class="skill-chip"><img src="assets/img/selenium.png" alt="Selenium" class="skill-chip__icon" loading="lazy">Selenium</div>
+              <div class="skill-chip"><img src="assets/img/testrail.png" alt="TestRail" class="skill-chip__icon" loading="lazy">TestRail</div>
+              <div class="skill-chip"><img src="assets/img/Katalon.webp" alt="Katalon" class="skill-chip__icon" loading="lazy">Katalon</div>
+              <div class="skill-chip"><i class="fa-solid fa-flask-vial"></i>Postman</div>
+              <div class="skill-chip"><i class="fa-solid fa-check-double"></i>NUnit / xUnit</div>
+              <div class="skill-chip"><i class="fa-solid fa-check-double"></i>Jest</div>
+              <div class="skill-chip"><i class="fa-solid fa-bug"></i>SonarQube</div>
+            </div>
+          </div>
+
+          <!-- Frontend -->
+          <div class="skill-category" data-aos="fade-up" data-aos-delay="100">
+            <div class="skill-category__header">
+              <i class="fa-solid fa-palette"></i>
+              <h3>Frontend</h3>
+            </div>
+            <div class="skill-category__items">
+              <div class="skill-chip"><img src="assets/img/images.png" alt="React" class="skill-chip__icon" loading="lazy">React</div>
+              <div class="skill-chip"><img src="assets/img/Typescript_logo_2020.svg.png" alt="TypeScript" class="skill-chip__icon" loading="lazy">TypeScript</div>
+              <div class="skill-chip"><img src="assets/img/JavaScript-logo.png" alt="JavaScript" class="skill-chip__icon" loading="lazy">JavaScript</div>
+              <div class="skill-chip"><img src="assets/img/HTML5_logo_and_wordmark.svg.png" alt="HTML5" class="skill-chip__icon" loading="lazy">HTML5</div>
+              <div class="skill-chip"><img src="assets/img/CSS3_logo_and_wordmark.svg.png" alt="CSS3" class="skill-chip__icon" loading="lazy">CSS3</div>
+              <div class="skill-chip"><img src="assets/img/Vitejs-logo.svg.png" alt="Vite" class="skill-chip__icon" loading="lazy">Vite</div>
+            </div>
+          </div>
+
+          <!-- Backend -->
+          <div class="skill-category" data-aos="fade-up" data-aos-delay="150">
+            <div class="skill-category__header">
+              <i class="fa-solid fa-server"></i>
+              <h3>Backend</h3>
+            </div>
+            <div class="skill-category__items">
+              <div class="skill-chip"><img src="assets/img/dotnet.png" alt=".NET" class="skill-chip__icon" loading="lazy">.NET Core</div>
+              <div class="skill-chip"><img src="assets/img/c-sharp.png" alt="C#" class="skill-chip__icon" loading="lazy">C#</div>
+              <div class="skill-chip"><img src="assets/img/java-coffee-cup-logo.png" alt="Java" class="skill-chip__icon" loading="lazy">Java</div>
+              <div class="skill-chip"><img src="assets/img/Node.js_logo.svg.png" alt="Node.js" class="skill-chip__icon" loading="lazy">Node.js</div>
+              <div class="skill-chip"><i class="fa-solid fa-code"></i>RESTful API</div>
+            </div>
+          </div>
+
+          <!-- Database & DevOps -->
+          <div class="skill-category" data-aos="fade-up" data-aos-delay="200">
+            <div class="skill-category__header">
+              <i class="fa-solid fa-database"></i>
+              <h3>Database & DevOps</h3>
+            </div>
+            <div class="skill-category__items">
+              <div class="skill-chip"><img src="assets/img/portgreSQL.webp" alt="PostgreSQL" class="skill-chip__icon" loading="lazy">PostgreSQL</div>
+              <div class="skill-chip"><img src="assets/img/Microsoft_SQL_Server_2025_icon.svg.png" alt="SQL Server" class="skill-chip__icon" loading="lazy">SQL Server</div>
+              <div class="skill-chip"><img src="assets/img/mongodb-logo-png_seeklogo-481256.png" alt="MongoDB" class="skill-chip__icon" loading="lazy">MongoDB</div>
+              <div class="skill-chip"><img src="assets/img/docker.webp" alt="Docker" class="skill-chip__icon" loading="lazy">Docker</div>
+              <div class="skill-chip"><img src="assets/img/azure.png" alt="Azure" class="skill-chip__icon" loading="lazy">Azure</div>
+              <div class="skill-chip"><img src="assets/img/git.webp" alt="Git" class="skill-chip__icon" loading="lazy">Git</div>
+            </div>
+          </div>
+
+          <!-- Mobile -->
+          <div class="skill-category" data-aos="fade-up" data-aos-delay="250">
+            <div class="skill-category__header">
+              <i class="fa-solid fa-mobile-screen-button"></i>
+              <h3>Mobile & Others</h3>
+            </div>
+            <div class="skill-category__items">
+              <div class="skill-chip"><img src="assets/img/flutter.png" alt="Flutter" class="skill-chip__icon" loading="lazy">Flutter</div>
+              <div class="skill-chip"><img src="assets/img/AndroiStudio.png" alt="Android Studio" class="skill-chip__icon" loading="lazy">Android Studio</div>
+              <div class="skill-chip"><i class="fa-solid fa-diagram-project"></i>Jira</div>
+              <div class="skill-chip"><i class="fa-solid fa-arrows-spin"></i>Agile/Scrum</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── PROJECTS ── -->
+    <section id="projects" class="section projects-section">
+      <div class="container">
+        <h2 class="section__title" data-aos="fade-up">
+          <span class="section__number">04.</span> Projects
+          <span class="section__line"></span>
+        </h2>
+        <p class="section__subtitle" data-aos="fade-up" data-aos-delay="50">
+          Một vài dự án tiêu biểu mình đã xây dựng — từ testing framework đến full-stack apps.
+        </p>
+
+        <!-- Filters -->
+        <div class="projects-controls" data-aos="fade-up" data-aos-delay="80">
+          <div class="projects-filters" role="group" aria-label="Project filters">
+            <button class="filter-btn is-active" type="button" data-filter="all">All</button>
+            <button class="filter-btn" type="button" data-filter="featured">⭐ Featured</button>
+            <button class="filter-btn" type="button" data-filter="testing">Testing</button>
+            <button class="filter-btn" type="button" data-filter="fullstack">Full-Stack</button>
+            <button class="filter-btn" type="button" data-filter="frontend">Frontend</button>
+          </div>
+          <div class="projects-search">
+            <input id="projectSearch" type="search" placeholder="🔍 Search projects..." autocomplete="off" />
+            <span class="projects-count" id="projectsCount" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="project-grid" id="projectGrid">
+
+          <!-- ★ BIM-CDE Capstone -->
+          <div class="project-card project-card--featured" data-tags="featured fullstack testing" data-title="BIM-CDE Portal" data-description="Capstone project: Hệ thống Common Data Environment theo chuẩn ISO 19650. Quản lý tài liệu xây dựng qua 4 data zones, tích hợp VNPT SmartCA & Viettel Cloud S3." data-role="Team Leader & QA Lead" data-stack="ASP.NET Core, React, PostgreSQL" data-highlights="ISO 19650 compliance;250+ test cases;VNPT SmartCA integration;88 features, 64 screens;Jira 35+ tasks tracked" data-aos="fade-up" data-aos-delay="0">
+            <div class="project-card__badge">🏆 Capstone</div>
+            <div class="project-card__visual project-card__visual--gradient-1">
+              <div class="project-card__icon-float"><i class="fa-solid fa-building-columns"></i></div>
+            </div>
+            <div class="project-card__body">
+              <h3>BIM-CDE Portal</h3>
+              <p>Common Data Environment platform — ISO 19650 & Vietnamese Construction Law compliance. 250+ test cases, SmartCA digital signatures.</p>
+              <div class="project-card__tags">
+                <span class="tag">.NET Core</span>
+                <span class="tag">React</span>
+                <span class="tag">PostgreSQL</span>
+                <span class="tag">ISO 19650</span>
+              </div>
+              <div class="project-card__actions">
+                <button class="project-details-btn" type="button"><i class="fa-solid fa-eye"></i> Chi tiết</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ★ Movie Theater -->
+          <div class="project-card project-card--featured" data-tags="featured fullstack" data-title="Movie Theater Management" data-description="Full-stack web app đặt vé & quản lý rạp phim. Frontend React, Backend .NET Core, RESTful API. Auth & roles, booking flow, responsive UI." data-role="Full-Stack Developer" data-stack="React, .NET Core, RESTful API" data-highlights="Auth & role-based access;Complete booking flow;RESTful CRUD operations;Responsive UI" data-github="https://github.com/muckho2728/MovieTheater" data-aos="fade-up" data-aos-delay="60">
+            <div class="project-card__badge">⭐ Featured</div>
+            <img src="assets/img/project-movie.png" alt="Movie Theater Management System" class="project-card__img" loading="lazy" decoding="async" />
+            <div class="project-card__body">
+              <h3>Movie Theater Management</h3>
+              <p>Website đặt vé & quản lý suất chiếu phim. React frontend, .NET Core backend, RESTful API.</p>
+              <div class="project-card__tags">
+                <span class="tag">React</span>
+                <span class="tag">.NET Core</span>
+                <span class="tag">REST API</span>
+              </div>
+              <div class="project-card__actions">
+                <button class="project-details-btn" type="button"><i class="fa-solid fa-eye"></i> Chi tiết</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ★ Automation Testing -->
+          <div class="project-card project-card--featured" data-tags="featured testing" data-title="Automation Testing Framework" data-description="Selenium WebDriver + TestNG framework với Page Object Model. CI/CD ready, reusable utilities, comprehensive test structure." data-role="QA Automation Engineer" data-stack="Selenium WebDriver, TestNG, Java, C#" data-highlights="Page Object Model architecture;Reusable test utilities;CI/CD integration ready;35/35 tests passed" data-github="https://github.com/muckho2728/AutomationTesting" data-aos="fade-up" data-aos-delay="120">
+            <div class="project-card__badge">⭐ Featured</div>
+            <img src="assets/img/project-automation.png" alt="Automation Testing Framework" class="project-card__img" loading="lazy" decoding="async" />
+            <div class="project-card__body">
+              <h3>Automation Testing Framework</h3>
+              <p>Selenium WebDriver + POM architecture. CI/CD integrated, reusable test suites.</p>
+              <div class="project-card__tags">
+                <span class="tag">Selenium</span>
+                <span class="tag">TestNG</span>
+                <span class="tag">POM</span>
+              </div>
+              <div class="project-card__actions">
+                <button class="project-details-btn" type="button"><i class="fa-solid fa-eye"></i> Chi tiết</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- SEAL Hackathon -->
+          <div class="project-card" data-tags="featured fullstack" data-title="AI RAG Knowledge System" data-description="SEAL Hackathon 2026 — Top 6 Finalist. AI-powered knowledge retrieval system sử dụng RAG, vector databases, và Ollama LLM để tìm kiếm quy chuẩn xây dựng." data-role="Team Leader & AI/Backend Dev" data-stack="RAG, Vector DB, Ollama LLM, Python" data-highlights="Top 6 Finalist SEAL 2026;92% citation accuracy;RAG + Vector Database;Local LLM integration" data-aos="fade-up" data-aos-delay="180">
+            <div class="project-card__badge project-card__badge--award">🏅 Top 6</div>
+            <div class="project-card__visual project-card__visual--gradient-2">
+              <div class="project-card__icon-float"><i class="fa-solid fa-brain"></i></div>
+            </div>
+            <div class="project-card__body">
+              <h3>AI RAG Knowledge System</h3>
+              <p>SEAL Hackathon 2026 — Top 6 Finalist. AI retrieval system với 92% citation accuracy.</p>
+              <div class="project-card__tags">
+                <span class="tag">RAG</span>
+                <span class="tag">AI/LLM</span>
+                <span class="tag">Python</span>
+              </div>
+              <div class="project-card__actions">
+                <button class="project-details-btn" type="button"><i class="fa-solid fa-eye"></i> Chi tiết</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- API Integration Testing -->
+          <div class="project-card" data-tags="testing" data-title="API Integration Testing" data-description="API test suite cho hệ thống Movie Theater. Coverage: Actor, Movie, User, Order, Payment, Ticket modules. Postman + automated validation." data-role="QA / API Testing" data-stack="Postman, REST API, Integration Testing" data-highlights="Multi-module coverage;Test data strategy;Regression-ready suite;Automated validation" data-github="https://github.com/muckho2728/API-Integration-Tests" data-aos="fade-up" data-aos-delay="0">
+            <img src="assets/img/project-api.png" alt="API Integration Testing" class="project-card__img" loading="lazy" decoding="async" />
+            <div class="project-card__body">
+              <h3>API Integration Testing</h3>
+              <p>Comprehensive API test suite — coverage cho Actor, Movie, User, Order, Payment, Ticket.</p>
+              <div class="project-card__tags">
+                <span class="tag">Postman</span>
+                <span class="tag">API Testing</span>
+              </div>
+              <div class="project-card__actions">
+                <button class="project-details-btn" type="button"><i class="fa-solid fa-eye"></i> Chi tiết</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- MaternityCare -->
+          <div class="project-card" data-tags="fullstack" data-title="MaternityCare Platform" data-description="Web app chăm sóc thai kỳ phục vụ 500+ users. ReactJS + Node.js + C# + SQL Server. Deploy trên Azure cloud." data-role="Team Leader & Full-Stack Dev" data-stack="ReactJS, Node.js, C#, SQL Server, Azure" data-highlights="500+ active users;Azure cloud deployment;Full-stack architecture;Comprehensive UI/functional testing" data-github="https://github.com/muckho2728/MaternityCare-Frontend" data-aos="fade-up" data-aos-delay="60">
+            <div class="project-card__visual project-card__visual--gradient-3">
+              <div class="project-card__icon-float"><i class="fa-solid fa-heart-pulse"></i></div>
+            </div>
+            <div class="project-card__body">
+              <h3>MaternityCare Platform</h3>
+              <p>Healthcare web app — 500+ users, Azure deployment, React + .NET backend.</p>
+              <div class="project-card__tags">
+                <span class="tag">React</span>
+                <span class="tag">Azure</span>
+                <span class="tag">C#</span>
+              </div>
+              <div class="project-card__actions">
+                <button class="project-details-btn" type="button"><i class="fa-solid fa-eye"></i> Chi tiết</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- .NET API Backend -->
+          <div class="project-card" data-tags="fullstack" data-title=".NET API Backend" data-description="Backend API .NET 6.0 + SQL Server. JWT authentication, layered architecture, CRUD endpoints." data-role="Backend Developer" data-stack=".NET 6, SQL Server, JWT" data-highlights="JWT authentication;CRUD endpoints;Layered architecture;SQL Server integration" data-github="https://github.com/muckho2728/DotNet-API" data-aos="fade-up" data-aos-delay="120">
+            <div class="project-card__visual project-card__visual--gradient-4">
+              <div class="project-card__icon-float"><i class="fa-solid fa-gears"></i></div>
+            </div>
+            <div class="project-card__body">
+              <h3>.NET API Backend</h3>
+              <p>Backend API with JWT auth, layered architecture, SQL Server.</p>
+              <div class="project-card__tags">
+                <span class="tag">.NET 6</span>
+                <span class="tag">JWT</span>
+                <span class="tag">SQL Server</span>
+              </div>
+              <div class="project-card__actions">
+                <button class="project-details-btn" type="button"><i class="fa-solid fa-eye"></i> Chi tiết</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Math-UTIL -->
+          <div class="project-card" data-tags="testing" data-title="Math-UTIL TDD Library" data-description="Open-source Java math library built with strict TDD. GitHub Actions CI/CD, JUnit automated testing, 100% build pass rate." data-role="Developer" data-stack="Java, JUnit, GitHub Actions" data-highlights="Test-Driven Development;100% build pass rate;CI/CD automation;Open-source" data-github="https://github.com/muckho2728/math-util" data-aos="fade-up" data-aos-delay="180">
+            <div class="project-card__visual project-card__visual--gradient-5">
+              <div class="project-card__icon-float"><i class="fa-solid fa-square-root-variable"></i></div>
+            </div>
+            <div class="project-card__body">
+              <h3>Math-UTIL (TDD)</h3>
+              <p>Open-source Java library — strict TDD, GitHub Actions CI/CD, 100% pass rate.</p>
+              <div class="project-card__tags">
+                <span class="tag">Java</span>
+                <span class="tag">TDD</span>
+                <span class="tag">CI/CD</span>
+              </div>
+              <div class="project-card__actions">
+                <a href="https://github.com/muckho2728/math-util" target="_blank" rel="noopener noreferrer" class="btn-icon"><i class="fa-brands fa-github"></i></a>
+                <button class="project-details-btn" type="button"><i class="fa-solid fa-eye"></i> Chi tiết</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Certificates Showcase -->
+          <div class="project-card" data-tags="frontend" data-title="Certificates Showcase" data-description="Web mini trưng bày chứng chỉ học tập. HTML, CSS, JS. Deployed on GitHub Pages." data-role="Frontend Developer" data-stack="HTML, CSS, JavaScript" data-highlights="Responsive layout;GitHub Pages deployment;Clean UI" data-github="https://github.com/muckho2728/Certificates" data-demo="https://muckho2728.github.io/Certificates" data-aos="fade-up" data-aos-delay="0">
+            <div class="project-card__visual project-card__visual--gradient-6">
+              <div class="project-card__icon-float"><i class="fa-solid fa-certificate"></i></div>
+            </div>
+            <div class="project-card__body">
+              <h3>Certificates Showcase</h3>
+              <p>Web mini trưng bày chứng chỉ. Responsive, GitHub Pages.</p>
+              <div class="project-card__tags">
+                <span class="tag">HTML</span>
+                <span class="tag">CSS</span>
+                <span class="tag">JS</span>
+              </div>
+              <div class="project-card__actions">
+                <a href="https://github.com/muckho2728/Certificates" target="_blank" rel="noopener noreferrer" class="btn-icon"><i class="fa-brands fa-github"></i></a>
+                <a href="https://muckho2728.github.io/Certificates" target="_blank" rel="noopener noreferrer" class="btn-icon"><i class="fa-solid fa-external-link-alt"></i></a>
+                <button class="project-details-btn" type="button"><i class="fa-solid fa-eye"></i> Chi tiết</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CERTIFICATIONS & AWARDS ── -->
+    <section id="certifications" class="section certs-section">
+      <div class="container">
+        <h2 class="section__title" data-aos="fade-up">
+          <span class="section__number">05.</span> Awards & Certifications
+          <span class="section__line"></span>
+        </h2>
+
+        <div class="certs-grid">
+          <!-- Awards -->
+          <div class="cert-card cert-card--award" data-aos="fade-up" data-aos-delay="50">
+            <div class="cert-card__icon"><i class="fa-solid fa-trophy"></i></div>
+            <h3>Top 6 Finalist</h3>
+            <p>SEAL Hackathon Spring 2026 — AI RAG Knowledge System</p>
+          </div>
+          <div class="cert-card cert-card--award" data-aos="fade-up" data-aos-delay="100">
+            <div class="cert-card__icon"><i class="fa-solid fa-medal"></i></div>
+            <h3>Technical Recognition</h3>
+            <p>Swinburne Hackathon 2026 — Rapid functional MVP within 48 hours</p>
+          </div>
+          <div class="cert-card cert-card--award" data-aos="fade-up" data-aos-delay="150">
+            <div class="cert-card__icon"><i class="fa-solid fa-star"></i></div>
+            <h3>Outstanding Performer</h3>
+            <p>Dream Lab 01 Startup Builder Course — Top performers in AI Startup program</p>
+          </div>
+
+          <!-- Certifications -->
+          <div class="cert-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="cert-card__icon"><i class="fa-brands fa-java"></i></div>
+            <h3>Java Testing Specialization</h3>
+            <p>LearnQuest — Coursera</p>
+          </div>
+          <div class="cert-card" data-aos="fade-up" data-aos-delay="250">
+            <div class="cert-card__icon"><i class="fa-brands fa-microsoft"></i></div>
+            <h3>Azure Cloud Fundamentals</h3>
+            <p>FPT Software Academy HCMC</p>
+          </div>
+          <div class="cert-card" data-aos="fade-up" data-aos-delay="300">
+            <div class="cert-card__icon"><i class="fa-solid fa-pen-ruler"></i></div>
+            <h3>UX Research & Design</h3>
+            <p>University of Michigan — Coursera</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── HAND TRACKING ── -->
+    <section id="hand" class="section hand-section">
+      <div class="container">
+        <h2 class="section__title" data-aos="fade-up">
+          <span class="section__number">🎮</span> Hand Tracking Demo
+          <span class="section__line"></span>
+        </h2>
+        <p class="hand__subtitle" data-aos="fade-up" data-aos-delay="60">
+          Bật webcam để bắt keypoints bàn tay và suy ra gesture. Thử các cử chỉ: 🖐️ Open Palm (đổi theme), 👆 Point (mở project), 👍 Thumbs Up (scroll to projects), ✊ Fist (đóng modal). Ghép 2 tay tạo ❤️!
+        </p>
 
         <div class="hand__controls" data-aos="fade-up" data-aos-delay="90">
-          <button class="btn" id="handStart" type="button">Start</button>
-          <button class="btn btn--secondary" id="handStop" type="button" disabled>Stop</button>
+          <button class="btn btn--primary" id="handStart" type="button"><i class="fa-solid fa-play"></i> Start</button>
+          <button class="btn btn--secondary" id="handStop" type="button" disabled><i class="fa-solid fa-stop"></i> Stop</button>
           <span class="hand__status" id="handStatus" role="status" aria-live="polite">Idle</span>
           <span class="hand__gesture" id="handGesture" aria-live="polite"></span>
         </div>
@@ -361,21 +624,76 @@
         </div>
       </div>
     </section>
+
+    <!-- ── CONTACT ── -->
+    <section id="contact" class="section contact-section">
+      <div class="container">
+        <h2 class="section__title" data-aos="fade-up">
+          <span class="section__number">06.</span> Get In Touch
+          <span class="section__line"></span>
+        </h2>
+
+        <div class="contact__inner" data-aos="fade-up" data-aos-delay="100">
+          <div class="contact__text">
+            <p class="contact__lead">
+              Mình luôn sẵn sàng cho cơ hội mới! Dù bạn có vị trí QA/QC, Software Engineer, hay chỉ muốn nói chuyện về tech — hãy liên hệ nhé.
+            </p>
+            <div class="contact__links">
+              <a href="mailto:haiha3639@gmail.com" class="contact__link">
+                <i class="fa-solid fa-envelope"></i>
+                <span>haiha3639@gmail.com</span>
+              </a>
+              <a href="https://www.linkedin.com/in/halethihai83/" target="_blank" rel="noopener noreferrer" class="contact__link">
+                <i class="fa-brands fa-linkedin"></i>
+                <span>linkedin.com/in/halethihai83</span>
+              </a>
+              <a href="https://github.com/muckho2728" target="_blank" rel="noopener noreferrer" class="contact__link">
+                <i class="fa-brands fa-github"></i>
+                <span>github.com/muckho2728</span>
+              </a>
+            </div>
+          </div>
+          <div class="contact__form-wrapper">
+            <form id="contactForm" class="contact__form" action="https://formspree.io/f/placeholder" method="POST">
+              <input type="text" name="name" placeholder="Tên / Name" required />
+              <input type="email" name="email" placeholder="Email" required />
+              <textarea name="message" rows="5" placeholder="Lời nhắn / Message" required></textarea>
+              <button type="submit" class="btn btn--primary"><i class="fa-solid fa-paper-plane"></i> Gửi tin nhắn</button>
+              <p class="form-status" id="formStatus" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
+  <!-- ═══════════════ FOOTER ═══════════════ -->
   <footer class="site-footer">
-    <div class="container">
-      <p>© <span id="year"></span> Haiha — Built with ❤️</p>
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <span>Built with ❤️ & ☕ by Haiha</span>
+      </div>
+      <div class="footer__links">
+        <a href="https://github.com/muckho2728" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/halethihai83/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="mailto:haiha3639@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+      <p class="footer__copy">© <span id="year"></span> Haiha — All rights reserved.</p>
     </div>
   </footer>
 
-  <button class="back-to-top" id="backToTop" type="button" aria-label="Lên đầu trang">
+  <!-- Back to top -->
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">
     <i class="fa-solid fa-arrow-up"></i>
   </button>
 
+  <!-- Project Modal -->
   <div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modalTitle" aria-describedby="modalDescription">
     <div class="modal-content" role="document">
-      <button class="close" id="projectModalClose" type="button" aria-label="Close">×</button>
+      <button class="modal__close" id="projectModalClose" type="button" aria-label="Close">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
       <h3 id="modalTitle"></h3>
       <p id="modalDescription"></p>
       <div class="modal-meta" id="modalMeta">
@@ -388,21 +706,20 @@
     </div>
   </div>
 
+  <!-- Heart screen -->
   <div class="heart-screen" id="heartScreen" role="status" aria-live="polite" aria-atomic="true" hidden>
     <div class="hand__heart" aria-hidden="true"></div>
-    <p class="heart-screen__text">Thank you for visiting!</p>
+    <p class="heart-screen__text">Thank you for visiting! 💜</p>
   </div>
 
-  <!-- CDNs: Typed.js + AOS + ScrollReveal(optional) -->
+  <!-- CDNs -->
   <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
   <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-  <script src="https://unpkg.com/scrollreveal"></script>
 
   <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
 
-  <!-- your script (paste the script.js below) -->
   <script src="js/script.js"></script>
 </body>
 </html>
